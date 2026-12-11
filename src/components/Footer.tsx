@@ -6,7 +6,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="site-footer">
       <div className="container">
-        <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr 1fr", gap: "2.5rem", marginBottom: "3rem" }}>
+        <div className="footer-grid" style={{ marginBottom: "3rem" }}>
           
           {/* Brand Info */}
           <div>
@@ -14,7 +14,7 @@ export const Footer: React.FC = () => {
               <span style={{ fontSize: "1.35rem", fontWeight: 800, color: "#fff" }}>Termalime</span>
             </div>
             <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)", lineHeight: "1.6", maxWidth: "340px", marginBottom: "1.2rem" }}>
-              The high-performance desktop cockpit fusing an xterm PTY emulator with Lime, a tailor-made local LLM. 100% open source and privacy-first.
+              The high-performance desktop cockpit fusing an xterm PTY emulator with a local Ollama AI copilot and Model Context Protocol (MCP) client. 100% open source and privacy-first.
             </p>
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
               <a

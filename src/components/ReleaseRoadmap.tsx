@@ -1,14 +1,42 @@
 import React from "react";
-import { Tag, Shield, Leaf, Cpu, Layers, Sparkles } from "lucide-react";
+import { Tag, Shield, Leaf, Cpu, Layers, Sparkles, Network, Bot } from "lucide-react";
 
 export const ReleaseRoadmap: React.FC = () => {
   const releases = [
     {
-      version: "v0.6.0",
-      codename: "Bridge",
+      version: "v0.8.0",
+      codename: "AI",
+      tag: "PLANNED",
+      isCurrent: false,
+      icon: <Bot size={18} style={{ color: "#a78bfa" }} />,
+      highlights: [
+        "Ask vs. Act Modes: Toggle between fast one-shot queries and multi-step ReAct reasoning loops.",
+        "Dynamic Tool Routing & Visual Pipelines: Intent-routed MCP schemas, collapsible execution accordions, and step duration meters.",
+        "Workspace Write & Patch Tools: Native file editing and unified git-style diff confirmations.",
+        "Multi-step Agentic Plans: Checkable task steps in chat with Ctrl+C agent execution interrupt.",
+      ],
+    },
+    {
+      version: "v0.7.0",
+      codename: "Protocol",
       tag: "LATEST RELEASE",
       isCurrent: true,
-      icon: <Sparkles size={18} style={{ color: "var(--lime-bright)" }} />,
+      icon: <Network size={18} style={{ color: "var(--lime-bright)" }} />,
+      highlights: [
+        "Model Context Protocol (MCP) Client Core: Async Rust client (rmcp + Tokio) for external stdio servers (~/.config/termalime/mcp.json), 1-click starter presets, Tool Explorer schema inspector, and a 250-line live stderr diagnostics viewer.",
+        "Native Rust MCP Tools & Guardrails: Zero-dependency built-in server exposing terminal_run_command (with interactive confirmation & Preflight risk scoring), symlink-safe workspace_search, and workspace-confined workspace_read_file.",
+        "Local Provider Gateway: Configurable Ollama host endpoint in Settings (plus OLLAMA_HOST fallback & live connection test) routed through SSRF-hardened Rust reqwest for LAN and remote GPU rigs.",
+        "Performance Telemetry: Live tokens-per-second (tok/s), decoupled Time-To-First-Token (TTFT), and tool execution duration readouts on assistant responses.",
+        "Control Room & Refined UI: Terminal Customization Suite (fonts, size, line-height, cursor shapes, copy-on-select, scrollback depth), searchable keyboard-navigable Model Selector modal, live /proc CWD & Git branch sync, and a refined dark-neutral UI on Tauri 2.13.",
+        "Ubuntu App Center & AppImage: Native Snapcraft packaging (snapcraft.yaml), AppImage .zsync delta updates, and validated AppStream metainfo.",
+      ],
+    },
+    {
+      version: "v0.6.0",
+      codename: "Bridge",
+      tag: "PREVIOUS RELEASE",
+      isCurrent: false,
+      icon: <Sparkles size={18} style={{ color: "#a3e635" }} />,
       highlights: [
         "Interactive AI Code Blocks: Instant 'Run in Terminal' (guarded by Preflight), 'Insert at Prompt', and 'Copy' actions on generated snippets.",
         "1-Click Output & Error Diagnosis: 'Explain' Context Bar button & Ctrl+Shift+E shortcut captures traces for instant root-cause analysis.",
@@ -85,7 +113,7 @@ export const ReleaseRoadmap: React.FC = () => {
             Termalime <span className="text-lime-gradient">Changelog</span>
           </h2>
           <p>
-            Track the releases and optimizations of Termalime as new features, performance improvements, and security hardening roll out.
+            Track the upcoming milestones and past releases of Termalime as new features, performance improvements, and security hardening roll out.
           </p>
         </div>
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Eye, Maximize2, X } from "lucide-react";
 
 interface GalleryItem {
@@ -12,16 +12,29 @@ interface GalleryItem {
 
 export const ProductGallery: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (selectedImage) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [selectedImage]);
 
   const galleryItems: GalleryItem[] = [
     {
       id: "control-room",
       title: "Control Room: Termalime Settings",
-      subtitle: "Font Size, Preflight Safety, and Model Configuration",
+      subtitle: "Terminal Customization, MCP Servers, Ollama Gateway & Preflight",
       imgSrc: "/assets/screenshot-settings.png",
       tag: "SYSTEM CONFIG",
       description:
-        "A sleek control center allowing instant adjustment of terminal font size, toggling distraction-free terminal mode, enabling automatic terminal tail snapshot context injection, and choosing which local model powers preflight checks.",
+        "Configure monospace typography, cursor style, copy-on-select, and scrollback depth; manage stdio MCP servers with 1-click presets, Tool Explorer, and live stderr diagnostics; test custom Ollama host endpoints; and fine-tune Preflight safety.",
     },
     {
       id: "splash",
@@ -30,7 +43,7 @@ export const ProductGallery: React.FC = () => {
       imgSrc: "/assets/screenshot-splash.png",
       tag: "STARTUP HYDRATION",
       description:
-        "Upon launch, Termalime initializes the underlying Tauri Rust PTY registry, checks local model daemon connectivity, and mounts session threads before fading seamlessly into the primary cockpit.",
+        "Upon launch, Termalime initializes the underlying Tauri Rust PTY registry, checks local model daemon connectivity, starts configured MCP servers, and mounts session threads before fading seamlessly into the primary cockpit.",
     },
   ];
 
@@ -88,13 +101,10 @@ export const ProductGallery: React.FC = () => {
               </div>
 
               {/* Image Preview with Hover Overlay */}
-              <div
-                style={{
-                  position: "relative",
-                  cursor: "pointer",
-                  overflow: "hidden",
-                  background: "#010402",
-                }}
+              <button
+                type="button"
+                className="gallery-preview-btn"
+                aria-label={`Expand ${item.title}`}
                 onClick={() => setSelectedImage(item)}
               >
                 <img
@@ -109,28 +119,11 @@ export const ProductGallery: React.FC = () => {
                     transition: "transform 0.3s ease",
                   }}
                 />
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background: "rgba(0, 0, 0, 0.45)",
-                    opacity: 0,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "8px",
-                    color: "#fff",
-                    fontSize: "0.9rem",
-                    fontWeight: 600,
-                    transition: "opacity 0.2s ease",
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")}
-                  onMouseLeave={(e) => (e.currentTarget.style.opacity = "0")}
-                >
+                <span className="gallery-preview-overlay" aria-hidden="true">
                   <Maximize2 size={18} style={{ color: "var(--lime-bright)" }} />
                   <span>Click to Expand</span>
-                </div>
-              </div>
+                </span>
+              </button>
 
               {/* Details & Copywriting */}
               <div style={{ padding: "1.4rem", flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
@@ -145,34 +138,20 @@ export const ProductGallery: React.FC = () => {
           ))}
         </div>
 
-        {/* Lightbox Modal */}
-        {selectedImage && (
-          <div
-            style={{
-              position: "fixed",
-              inset: 0,
-              background: "rgba(0, 0, 0, 0.88)",
-              backdropFilter: "blur(12px)",
-              zIndex: 9999,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: "2rem",
-            }}
-            onClick={() => setSelectedImage(null)}
-          >
-            <div
-              style={{
-                maxWidth: "1000px",
-                width: "100%",
-                background: "#040b06",
-                border: "1px solid rgba(52, 211, 153, 0.4)",
-                borderRadius: "16px",
-                boxShadow: "0 30px 90px rgba(0, 0, 0, 0.95), 0 0 60px rgba(0, 255, 145, 0.2)",
-                overflow: "hidden",
-              }}
-              onClick={(e) => e.stopPropagation()}
-            >
+        {/* Native Accessible Lightbox Dialog */}
+        <dialog
+          ref={dialogRef}
+          className="lightbox-dialog"
+          aria-labelledby="lightbox-title"
+          onClose={() => setSelectedImage(null)}
+          onClick={(e) => {
+            if (e.target === dialogRef.current) {
+              setSelectedImage(null);
+            }
+          }}
+        >
+          {selectedImage && (
+            <div className="lightbox-card">
               <div
                 style={{
                   display: "flex",
@@ -184,12 +163,16 @@ export const ProductGallery: React.FC = () => {
                 }}
               >
                 <div>
-                  <h4 style={{ margin: 0, fontSize: "1.1rem", color: "#fff" }}>{selectedImage.title}</h4>
+                  <h4 id="lightbox-title" style={{ margin: 0, fontSize: "1.1rem", color: "#fff" }}>
+                    {selectedImage.title}
+                  </h4>
                   <p style={{ margin: "2px 0 0", fontSize: "0.8rem", color: "var(--text-muted)" }}>
                     {selectedImage.subtitle}
                   </p>
                 </div>
                 <button
+                  type="button"
+                  aria-label="Close preview"
                   onClick={() => setSelectedImage(null)}
                   style={{
                     background: "rgba(255, 255, 255, 0.08)",
@@ -204,7 +187,7 @@ export const ProductGallery: React.FC = () => {
                     cursor: "pointer",
                   }}
                 >
-                  <X size={18} />
+                  <X size={18} aria-hidden="true" />
                 </button>
               </div>
 
@@ -228,8 +211,8 @@ export const ProductGallery: React.FC = () => {
                 </p>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </dialog>
 
       </div>
     </section>

@@ -17,7 +17,7 @@ export const Hero: React.FC = () => {
       <div className="container" style={{ textAlign: "center" }}>
         
         {/* Logo: Transparent Floating Keycap (no dark square container) */}
-        <div style={{ marginBottom: "1.8rem" }}>
+        <div style={{ marginBottom: "1.4rem" }}>
           <img
             src="/assets/icon.png"
             alt="Termalime Logo"
@@ -28,6 +28,14 @@ export const Hero: React.FC = () => {
               filter: "drop-shadow(0 14px 35px rgba(0, 255, 145, 0.35))",
             }}
           />
+        </div>
+
+        {/* Release Eyebrow Pill */}
+        <div style={{ marginBottom: "1.2rem" }}>
+          <a href="#features" className="badge-pill">
+            <span className="pulse-dot" aria-hidden="true" />
+            <span>v0.7.0 &ldquo;Protocol&rdquo; • Now with MCP &amp; Native Rust Tools</span>
+          </a>
         </div>
 
         {/* Main Headline: Single Line on Desktop */}
@@ -56,7 +64,7 @@ export const Hero: React.FC = () => {
             color: "var(--text-secondary)",
           }}
         >
-          Termalime pairs a high-performance, multi-tab terminal emulator with a private local AI assistant in a single split-pane workspace. 100% offline, zero cloud API fees, proactive command preflight safety, and real-time hardware telemetry.
+          Termalime pairs a high-performance, multi-tab terminal emulator with a private local Ollama copilot and Model Context Protocol (MCP) client in a single split-pane workspace. 100% offline-capable, zero cloud API fees, interactive command safety, and real-time hardware &amp; performance telemetry.
         </p>
 
         {/* Primary Action Button */}
@@ -79,7 +87,7 @@ export const Hero: React.FC = () => {
             style={{ fontSize: "1.1rem", padding: "0.95rem 2.2rem" }}
           >
             <Download size={19} />
-            <span>Download v0.6.0</span>
+            <span>Download v0.7.0</span>
           </a>
         </div>
 

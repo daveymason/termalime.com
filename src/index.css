@@ -639,3 +639,142 @@ a {
 ::-webkit-scrollbar-thumb:hover {
   background: #334155;
 }
+
+/* Focus Indicators & Visually Hidden Utility */
+:where(a:any-link, button, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--lime-bright);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Accessible Single-Row Install Tablist */
+.install-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #030805;
+  scrollbar-width: none;
+}
+
+.install-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.install-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  padding: 0.7rem 1rem;
+  font-size: 0.82rem;
+  font-family: inherit;
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.install-tab:hover {
+  color: var(--text-primary);
+}
+
+.install-tab[aria-selected="true"] {
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--lime-bright);
+}
+
+.install-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid var(--lime-bright);
+}
+
+/* Gallery Preview Button & Native Lightbox Dialog */
+.gallery-preview-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  background: #010402;
+  text-align: left;
+}
+
+.gallery-preview-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.gallery-preview-btn:hover .gallery-preview-overlay,
+.gallery-preview-btn:focus-visible .gallery-preview-overlay {
+  opacity: 1;
+}
+
+.lightbox-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: min(1000px, calc(100vw - 2rem));
+  width: 100%;
+  overflow: visible;
+}
+
+.lightbox-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(12px);
+}
+
+.lightbox-card {
+  background: #040b06;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  border-radius: 16px;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 60px rgba(0, 255, 145, 0.2);
+  overflow: hidden;
+}
+
+/* Responsive Footer Grid */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+}

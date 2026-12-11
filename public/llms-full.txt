@@ -11,16 +11,39 @@ Primary Developer: Davey Mason
 
 ## 1. Architectural Overview
 
-Termalime is engineered using a lightweight desktop architecture:
-- **Desktop Shell**: Tauri 2.x with Rust backend and native WebKit WebView. Uses a fraction of the memory footprint of Electron-based terminal wrappers.
-- **Terminal Subsystem**: `portable-pty` managing POSIX pseudo-terminals with asynchronous Tokio channels for non-blocking I/O.
+Termalime (v0.7.0 — Codename: Protocol) is engineered using a lightweight desktop architecture:
+- **Desktop Shell**: Tauri 2.13 with Rust backend and native WebKit WebView. Uses a fraction of the memory footprint of Electron-based terminal wrappers.
+- **Terminal Subsystem**: `portable-pty` managing POSIX pseudo-terminals with asynchronous Tokio channels for non-blocking I/O and live `/proc/{pid}/cwd` process tracking.
 - **Terminal Rendering**: `@xterm/xterm` (xterm.js) with `@xterm/addon-fit` and `@xterm/addon-search`.
-- **Local AI Bridge**: Asynchronous `reqwest` HTTP streaming directly communicating with local Ollama daemons on `http://127.0.0.1:11434/api/chat`.
-- **UI Framework**: React 18, TypeScript, Tailwind CSS, `framer-motion`, and `react-resizable-panels`.
+- **Local AI Bridge & Provider Gateway**: Asynchronous `reqwest` HTTP streaming communicating with local or configurable LAN/remote Ollama daemons with SSRF/redirect hardening, automatic fallback for non-tool Ollama models, and per-request stream cancellation.
+- **MCP Client Core & Native Rust Engine**: Asynchronous Rust Model Context Protocol (MCP) client (`rmcp`) managing stdio server processes (`~/.config/termalime/mcp.json`), tool discovery, live stderr ring-buffer diagnostics, and an in-process zero-dependency Rust MCP tool server.
+- **UI Framework**: React, TypeScript, Tailwind CSS, `framer-motion`, and `react-resizable-panels`.
 
 ---
 
 ## 2. Key Features
+
+### Model Context Protocol (MCP) Client & Native Rust Tools
+- Full stdio MCP client managed in Tauri's Tokio runtime via `~/.config/termalime/mcp.json` with atomic writes and automatic Ollama tool-calling schema translation.
+- **1-Click Starter Presets** in Settings: Filesystem, Memory Graph, Reasoning Engine, and Web Fetch, plus custom stdio server configuration.
+- **Tool Explorer & Schema Inspector**: Expandable drawer on each MCP server card displaying discovered tools, descriptions, and typed parameter schemas (`required` / `optional` badges).
+- **Server Diagnostics & Stderr Log Viewer**: Live 250-line stderr ring buffer per spawned server process with refresh and one-click Copy Logs.
+- **Built-in Native Rust Server (`termalime`)**: Runs directly in-process with zero Node.js/npm dependencies and sub-millisecond dispatch:
+  - `terminal_run_command`: Executes workspace commands with timeout controls, interactive user confirmation gates, and Preflight risk scoring.
+  - `workspace_search`: Symlink-safe native glob and substring file finder that prunes `.git`, `node_modules`, and `target`.
+  - `workspace_read_file`: Workspace-confined UTF-8 file inspector with line, size, and secret guardrails.
+
+### Configurable Ollama Provider Gateway
+- Configure a custom Ollama host URL in Settings (or fall back to the `OLLAMA_HOST` environment variable) to target local machines, LAN rigs, or remote GPU servers.
+- Built-in "Test Connection" probe with live status feedback; all requests route through Rust `reqwest` to bypass frontend CORS restrictions.
+
+### Performance Telemetry
+- Assistant messages display real-time generation throughput (`tok/s`) and decoupled Time-To-First-Token (`TTFT` in seconds), alongside tool execution timings.
+
+### Control Room & Terminal Customization Suite
+- **Typography**: Select from `JetBrains Mono`, `Fira Code`, `Cascadia Code`, `Source Code Pro`, or System Monospace, plus font size slider (10–22px) and line-height presets.
+- **Cursor & Ergonomics**: Cursor shape picker (`Block`, `Beam`, `Underline`), blink toggle, Linux/X11-style "Copy on select", and scrollback depth (`1,000` to `50,000` lines).
+- **Redesigned Model Selector Modal**: Compact footer trigger opening a searchable modal with fast keyboard navigation (`↑`/`↓`/`Enter`/`Esc`).
 
 ### Split-Pane Cockpit
 - Persistent, resizable side-by-side layout holding the active terminal emulator on the left and the AI copilot on the right.
@@ -66,23 +89,28 @@ Termalime is engineered using a lightweight desktop architecture:
 ### Ubuntu / Debian (.deb)
 ```bash
 sudo apt update
-sudo apt install ./Termalime_0.6.0_amd64.deb
+sudo apt install ./Termalime_0.7.0_amd64.deb
+```
+
+### Snap (Ubuntu App Center)
+```bash
+sudo snap install termalime
 ```
 
 ### Standalone AppImage (Universal Linux)
 ```bash
-chmod +x Termalime_0.6.0_amd64.AppImage
-./Termalime_0.6.0_amd64.AppImage
+chmod +x Termalime_0.7.0_amd64.AppImage
+./Termalime_0.7.0_amd64.AppImage
 ```
 
 ### Fedora / RHEL (.rpm)
 ```bash
-sudo rpm -i Termalime-0.6.0-1.x86_64.rpm
+sudo rpm -i Termalime-0.7.0-1.x86_64.rpm
 ```
 
 ### macOS & Windows
-- macOS: Mount `Termalime_0.6.0_aarch64.dmg` and drag to Applications.
-- Windows: Run `Termalime_0.6.0_x64-setup.exe` or `Termalime_0.6.0_x64_en-US.msi`.
+- macOS: Mount `Termalime_0.7.0_aarch64.dmg` and drag to Applications.
+- Windows: Run `Termalime_0.7.0_x64-setup.exe` or `Termalime_0.7.0_x64_en-US.msi`.
 
 ### AI Engine Setup (Ollama)
 Termalime connects to a local Ollama instance:
@@ -101,11 +129,13 @@ When Termalime launches, it automatically discovers all installed local models a
 
 ## 4. Keyboard Shortcuts
 
+- `Ctrl + ,`: Open Control Room Settings (Terminal customization, Ollama Gateway, MCP Servers, Preflight).
 - `Ctrl + F`: Open in-buffer terminal search bar.
 - `Ctrl + Shift + E`: Capture recent terminal output and prompt Lime Copilot for error explanation.
+- `↑` / `↓` / `Enter` / `Escape` (in Model Selector modal): Search and switch active Ollama models without leaving the keyboard.
 - `Enter` (in search bar): Jump to next match.
 - `Shift + Enter` (in search bar): Jump to previous match.
-- `Escape` (in search bar): Close search bar and restore terminal focus.
+- `Escape` (in search bar or modals): Close overlay and restore focus.
 - Double-Click Tab: Rename terminal tab in-place.
 
 ---
@@ -113,7 +143,10 @@ When Termalime launches, it automatically discovers all installed local models a
 ## 5. Frequently Asked Questions (FAQ)
 
 ### Does Termalime send my shell commands to cloud servers?
-No. Termalime is built for 100% offline, air-gapped private usage. AI communication takes place exclusively over `http://127.0.0.1:11434` with your local Ollama installation. No telemetry, prompt logs, or API keys leave your machine.
+No. Termalime is built for 100% offline, air-gapped private usage. By default AI communication takes place exclusively over `http://127.0.0.1:11434` with your local Ollama installation, or a private LAN/remote Ollama server you explicitly configure in Settings. No telemetry, prompt logs, or API keys leave your infrastructure.
+
+### Does Termalime support Model Context Protocol (MCP) tools?
+Yes. Starting in v0.7.0 ("Protocol"), Termalime includes an async Rust MCP client supporting external stdio servers configured in `~/.config/termalime/mcp.json`, 1-click starter presets, a Tool Explorer & stderr log viewer, and a built-in zero-dependency Rust MCP server (`terminal_run_command`, `workspace_search`, `workspace_read_file`) with interactive shell confirmation guardrails.
 
 ### Which AI models are supported?
 Any model supported by Ollama can be used with Termalime, including Llama 3, Qwen 2.5 Coder, Mistral, Gemma 2/3, DeepSeek Coder, Phi-3, and custom GGUF models loaded into Ollama.

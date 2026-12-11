@@ -10,10 +10,8 @@ import {
   Monitor,
   Copy,
   Sliders,
-  Play,
+  Network,
   Terminal,
-  Search,
-  Sparkles,
 } from "lucide-react";
 
 export const FeaturesSection: React.FC = () => {
@@ -68,7 +66,7 @@ export const FeaturesSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Feature Spotlight: v0.6 Codename Bridge */}
+        {/* Feature Spotlight: v0.7 Codename Protocol */}
         <div
           className="m3-card"
           style={{
@@ -93,13 +91,13 @@ export const FeaturesSection: React.FC = () => {
                 border: "1px solid rgba(52, 211, 153, 0.3)",
               }}
             >
-              NEW IN V0.6 • CODENAME: BRIDGE
+              NEW IN V0.7 • CODENAME: PROTOCOL
             </span>
             <h3 style={{ fontSize: "1.8rem", margin: "10px 0 10px", color: "#fff" }}>
-              Fusing Terminal Muscle with AI Flow
+              Model Context Protocol, Native Rust Tools &amp; Control Room
             </h3>
             <p style={{ fontSize: "0.95rem", color: "var(--text-secondary)", margin: 0 }}>
-              Version 0.6 eliminates copy-paste friction with interactive execution actions, 1-click terminal error explanation, and instant buffer search.
+              Version 0.7 turns Termalime into an open MCP client with zero-dependency built-in Rust tools, a configurable Ollama gateway, live generation telemetry, and a full terminal customization suite.
             </p>
           </div>
 
@@ -112,41 +110,41 @@ export const FeaturesSection: React.FC = () => {
           >
             <div style={{ padding: "1.2rem", background: "rgba(0, 0, 0, 0.4)", borderRadius: "10px", border: "1px solid rgba(52, 211, 153, 0.2)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px", color: "var(--lime-bright)" }}>
-                <Play size={18} />
-                <strong style={{ fontSize: "1rem" }}>Interactive Code Blocks</strong>
+                <Network size={18} aria-hidden="true" />
+                <strong style={{ fontSize: "1rem" }}>MCP Client &amp; Native Rust Engine</strong>
               </div>
               <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", margin: 0, lineHeight: "1.5" }}>
-                Every shell snippet generated in chat includes <strong>Run in Terminal</strong> (safeguarded by Preflight), <strong>Insert at Prompt</strong>, and <strong>Copy</strong> actions.
+                Async Rust <code>rmcp</code> client for stdio servers with 1-click presets, Tool Explorer, and stderr logs — plus built-in <code>terminal_run_command</code>, <code>workspace_search</code>, and <code>workspace_read_file</code> protected by confirmation &amp; Preflight guardrails.
               </p>
             </div>
 
             <div style={{ padding: "1.2rem", background: "rgba(0, 0, 0, 0.4)", borderRadius: "10px", border: "1px solid rgba(52, 211, 153, 0.2)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px", color: "#38bdf8" }}>
-                <Sparkles size={18} />
-                <strong style={{ fontSize: "1rem" }}>1-Click Error Explainer</strong>
+                <Sliders size={18} aria-hidden="true" />
+                <strong style={{ fontSize: "1rem" }}>Local Provider Gateway</strong>
               </div>
               <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", margin: 0, lineHeight: "1.5" }}>
-                Press <strong>Ctrl+Shift+E</strong> or click <strong>Explain</strong> in the Context Bar. Termalime captures recent tracebacks and diagnoses errors with proposed fixes.
-              </p>
-            </div>
-
-            <div style={{ padding: "1.2rem", background: "rgba(0, 0, 0, 0.4)", borderRadius: "10px", border: "1px solid rgba(52, 211, 153, 0.2)" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px", color: "#fbbf24" }}>
-                <Search size={18} />
-                <strong style={{ fontSize: "1rem" }}>In-Buffer Search (Ctrl+F)</strong>
-              </div>
-              <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", margin: 0, lineHeight: "1.5" }}>
-                Native floating search bar over the xterm buffer supporting incremental find, case toggling, and match cycling.
+                Configurable Ollama host in Settings (with <code>OLLAMA_HOST</code> fallback and live connection test). Target local or remote LAN GPU rigs via hardened Rust <code>reqwest</code> without CORS limits.
               </p>
             </div>
 
             <div style={{ padding: "1.2rem", background: "rgba(0, 0, 0, 0.4)", borderRadius: "10px", border: "1px solid rgba(52, 211, 153, 0.2)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px", color: "#cffd53" }}>
-                <Terminal size={18} />
-                <strong style={{ fontSize: "1rem" }}>Smart Tabs &amp; Truecolor</strong>
+                <Cpu size={18} aria-hidden="true" />
+                <strong style={{ fontSize: "1rem" }}>Performance Telemetry</strong>
               </div>
               <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", margin: 0, lineHeight: "1.5" }}>
-                New tabs automatically inherit current directory (CWD), tabs support in-place double-click renaming, and truecolor enables modern CLI themes.
+                Real-time badges on assistant responses showing generation speed (<code>tok/s</code>), decoupled Time-To-First-Token (<code>TTFT</code>), and tool execution timings.
+              </p>
+            </div>
+
+            <div style={{ padding: "1.2rem", background: "rgba(0, 0, 0, 0.4)", borderRadius: "10px", border: "1px solid rgba(52, 211, 153, 0.2)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "8px", color: "#fbbf24" }}>
+                <Terminal size={18} aria-hidden="true" />
+                <strong style={{ fontSize: "1rem" }}>Control Room &amp; Live Workspace Sync</strong>
+              </div>
+              <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", margin: 0, lineHeight: "1.5" }}>
+                Customize fonts, cursor shapes, copy-on-select, and scrollback depth; switch models via a searchable keyboard modal (<code>↑</code>/<code>↓</code>/<code>Enter</code>); and track live <code>/proc</code> CWD &amp; Git branches.
               </p>
             </div>
           </div>
